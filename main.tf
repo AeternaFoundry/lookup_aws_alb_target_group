@@ -6,5 +6,12 @@ data "aws_alb_target_group" "alb_target_group_lookup" {
   name                              = each.value.name
   region                            = each.value.region
   tags                              = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
